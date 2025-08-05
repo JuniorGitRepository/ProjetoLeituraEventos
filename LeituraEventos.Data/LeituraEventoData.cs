@@ -1,7 +1,6 @@
 ﻿using LeituraEventos.Data.Interfaces;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using System.Configuration;
 using System.Data;
 
 namespace LeituraEventos.Data
@@ -22,7 +21,7 @@ namespace LeituraEventos.Data
       try
       {     
         using var sqlConnection = new SqlConnection(_connectionString);
-        using (var sqlCommand = new SqlCommand("SP_LER_EVENTO", sqlConnection))
+        using (var sqlCommand = new SqlCommand("SP_LER_EVENTOS", sqlConnection))
         {
 
           sqlCommand.CommandType = CommandType.StoredProcedure;
@@ -55,9 +54,6 @@ namespace LeituraEventos.Data
 
         throw new Exception($"Erro ao ler a procedure SP_LER_EVENTOS: {ex.Message}");
       }
-
-      var connectionString = ConfigurationManager.AppSettings["ConnectionString"];
-
       return eventos;
     }
   }
